@@ -208,7 +208,7 @@ Backend APIs were tested using Postman, covering:
 
 GitHub: https://github.com/vijayasankar22
 
-Portfolio: https://vijayasankar.dev
+Portfolio: (https://vijayasankar-portfolio.vercel.app/)
 
 ---
 
