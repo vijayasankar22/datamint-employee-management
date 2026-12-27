@@ -3,7 +3,6 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/datamint-employee-management.iml" filepath="$PROJECT_DIR$/.idea/datamint-employee-management.iml" />
-      <module fileurl="file://$PROJECT_DIR$/backend/employee-management.iml" filepath="$PROJECT_DIR$/backend/employee-management.iml" />
     </modules>
   </component>
 </project>
