@@ -2,6 +2,7 @@ package com.vijay.employee_management.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -9,6 +10,7 @@ import java.time.LocalDateTime;
 @Getter
 @Entity
 @Table(name = "tasks")
+@Setter
 public class Task {
 
     @Id

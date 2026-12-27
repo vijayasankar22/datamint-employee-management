@@ -1,5 +1,5 @@
 package com.vijay.employee_management.repository;
-
+import java.util.List;
 import com.vijay.employee_management.entity.Task;
 import com.vijay.employee_management.entity.TaskStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -17,4 +17,11 @@ public interface TaskRepository
     long countByStatus(TaskStatus status);
 
     long countByAssignedToId(Long employeeId);
+
+    List<Task> findByAssignedToId(Long employeeId);
+
+    List<Task> findByAssignedToIdAndStatus(
+            Long employeeId,
+            TaskStatus status
+    );
 }

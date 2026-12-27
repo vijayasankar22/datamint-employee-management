@@ -15,4 +15,6 @@ public interface EmployeeRepository
     boolean existsByEmployeeCode(String employeeCode);
 
     Optional<Employee> findByUserId(Long userId);
+
+    Optional<Employee> findByEmployeeCode(String employeeCode);
 }
