@@ -24,4 +24,9 @@ public interface TaskRepository
             Long employeeId,
             TaskStatus status
     );
+
+    long countByAssignedToIdAndStatus(
+            Long employeeId,
+            TaskStatus status
+    );
 }
