@@ -49,7 +49,7 @@ The Employee & Task Management System provides separate dashboards for administr
 | Layer | Technologies |
 |---|---|
 | Frontend | React.js, Vite, Tailwind CSS |
-| Backend | Java 21, Spring Boot |
+| Backend | Java 25, Spring Boot |
 | Security | Spring Security, JWT |
 | Database | MySQL |
 | ORM | Spring Data JPA, Hibernate |
