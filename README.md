@@ -202,6 +202,17 @@ Backend APIs were tested using Postman, covering:
 - Task history.
 - Dashboard statistics.
 
+
+UI
+
+<img width="2555" height="1349" alt="image" src="https://github.com/user-attachments/assets/d1265532-a36d-4639-be58-f44f6ca46c86" />
+<img width="2558" height="1048" alt="image" src="https://github.com/user-attachments/assets/486d568b-2da4-4c65-b4bc-fe20c96638d1" />
+<img width="2558" height="1142" alt="image" src="https://github.com/user-attachments/assets/a4dbe4bb-e9db-4a79-85a4-4beb431c5121" />
+<img width="2558" height="1342" alt="image" src="https://github.com/user-attachments/assets/189b0860-6708-44a0-a059-0ca7c15ffada" />
+<img width="2229" height="1263" alt="image" src="https://github.com/user-attachments/assets/639c38c3-fae0-461b-b030-b9adf3ce7f13" />
+
+
+
 ## Author
 
 **Vijayasankar**
