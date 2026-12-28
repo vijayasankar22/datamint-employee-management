@@ -236,7 +236,7 @@ export default function EmployeeDashboard() {
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-3 flex-wrap">
+                      <div className="flex items-center gap-3 flex-wrap">\n                        <span className="text-xs text-blue-600 flex items-center gap-1"><History size={14} /> History</span>
                         <span className={`px-3 py-1 rounded-full text-xs font-semibold ${statusStyle[task.status] || ""}`}>
                           {task.status.replace("_", " ")}
                         </span>
