@@ -38,6 +38,12 @@ public class AdminTaskController {
         return ResponseEntity.ok(taskService.getTaskById(id));
     }
 
+    @GetMapping("/{taskId}/history")
+    public ResponseEntity<List<TaskHistoryResponse>> getTaskHistory(@PathVariable Long taskId,
+                                                                     java.security.Principal principal) {
+        return ResponseEntity.ok(taskService.getTaskHistory(taskId, principal.getName(), true));
+    }
+
     @GetMapping("/history")
     public ResponseEntity<List<TaskHistoryResponse>> getTaskHistory() {
         return ResponseEntity.ok(taskService.getAllTaskHistory());
