@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, History, RefreshCw } from "lucide-react";
 import api from "../services/api";
 
 export default function TaskHistory() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const taskId = searchParams.get("taskId");
+  const taskTitle = searchParams.get("taskTitle");
   const user = JSON.parse(localStorage.getItem("user") || "{}");
   const isAdmin = user.role === "ADMIN";
   const [items, setItems] = useState([]);
@@ -15,7 +18,9 @@ export default function TaskHistory() {
     setLoading(true);
     setError("");
     try {
-      const response = await api.get(isAdmin ? "/admin/tasks/history" : "/employee/tasks/history");
+      const response = await api.get(taskId
+        ? (isAdmin ? `/admin/tasks/${taskId}/history` : `/employee/tasks/${taskId}/history`)
+        : (isAdmin ? "/admin/tasks/history" : "/employee/tasks/history"));
       setItems(response.data);
     } catch (err) {
       setError(err.response?.data?.message || "Unable to load task history.");
@@ -39,14 +44,15 @@ export default function TaskHistory() {
           <button onClick={() => navigate(isAdmin ? "/admin/dashboard" : "/employee/dashboard")} className="flex items-center gap-2 text-slate-500 hover:text-blue-600 mb-3">
             <ArrowLeft size={18} /> Back to Dashboard
           </button>
-          <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-3"><History /> Task History</h1>
-          <p className="text-slate-500 mt-1">{isAdmin ? "Status changes across all employee tasks." : "Status changes made to your tasks."}</p>
+          <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-3"><History /> {taskId ? "Task History" : "Task History"}</h1>
+          <p className="text-slate-500 mt-1">{taskId ? `Showing status changes for ${taskTitle || `Task #${taskId}`}.` : (isAdmin ? "Status changes across all employee tasks." : "Status changes made to your tasks.")}</p>
+          {taskId && <button onClick={() => navigate("/task-history")} className="mt-3 text-sm font-medium text-blue-600 hover:text-blue-800">View all task history</button>}
         </div>
         <button onClick={loadHistory} className="flex items-center gap-2 rounded-lg border bg-white px-4 py-2.5 hover:bg-slate-50"><RefreshCw size={16} /> Refresh</button>
       </header>
       {loading ? <p className="text-slate-500">Loading task history...</p> :
        error ? <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">{error}</div> :
-       items.length === 0 ? <div className="rounded-xl border bg-white p-10 text-center text-slate-500">No task status changes have been recorded yet.</div> :
+       items.length === 0 ? <div className="rounded-xl border bg-white p-10 text-center text-slate-500">{taskId ? "No history has been recorded for this task yet." : "No task status changes have been recorded yet."}</div> :
        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><div className="overflow-x-auto"><table className="w-full text-left">
          <thead className="bg-slate-50 text-sm text-slate-500"><tr><th className="p-4">Task</th>{isAdmin && <th className="p-4">Changed By</th>}<th className="p-4">Previous Status</th><th className="p-4">New Status</th><th className="p-4">Date & Time</th></tr></thead>
          <tbody className="divide-y divide-slate-100">{items.map((entry) => <tr key={entry.id} className="hover:bg-slate-50">
