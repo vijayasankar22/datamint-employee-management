@@ -106,6 +106,23 @@ public class TaskService {
                 .stream().map(this::mapHistory).toList();
     }
 
+    @Transactional(readOnly = true)
+    public List<TaskHistoryResponse> getTaskHistory(Long taskId, String email, boolean admin) {
+        Task task = taskRepository.findById(taskId)
+                .orElseThrow(() -> new IllegalArgumentException("Task not found"));
+
+        if (!admin) {
+            Employee employee = employeeRepository.findByEmail(email)
+                    .orElseThrow(() -> new IllegalArgumentException("Employee not found"));
+            if (!task.getAssignedTo().getId().equals(employee.getId())) {
+                throw new IllegalArgumentException("You are not authorized to view this task history");
+            }
+        }
+
+        return taskHistoryRepository.findByTaskIdOrderByChangedAtDesc(taskId)
+                .stream().map(this::mapHistory).toList();
+    }
+
     private TaskHistoryResponse mapHistory(TaskHistory history) {
         return new TaskHistoryResponse(
                 history.getId(),
