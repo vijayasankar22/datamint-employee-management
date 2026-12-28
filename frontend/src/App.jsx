@@ -1,16 +1,10 @@
-
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate
-} from "react-router-dom";
-
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import AdminDashboard from "./pages/AdminDashboard";
 import EmployeeDashboard from "./pages/EmployeeDashboard";
 import Employees from "./pages/Employees";
 import Tasks from "./pages/Tasks";
+import TaskHistory from "./pages/TaskHistory";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
@@ -18,32 +12,21 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
-
-        {/* Admin-only routes */}
-        <Route element={
-          <ProtectedRoute allowedRoles={["ADMIN"]} />
-        }>
+        <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/employees" element={<Employees />} />
           <Route path="/admin/tasks" element={<Tasks />} />
         </Route>
-
-        {/* Employee-only routes */}
-        <Route element={
-          <ProtectedRoute allowedRoles={["EMPLOYEE"]} />
-        }>
-          <Route
-            path="/employee/dashboard"
-            element={<EmployeeDashboard />}
-          />
+        <Route element={<ProtectedRoute allowedRoles={["EMPLOYEE"]} />}>
+          <Route path="/employee/dashboard" element={<EmployeeDashboard />} />
         </Route>
-
+        <Route element={<ProtectedRoute allowedRoles={["ADMIN", "EMPLOYEE"]} />}>
+          <Route path="/task-history" element={<TaskHistory />} />
+        </Route>
         <Route path="/" element={<Navigate to="/login" replace />} />
-
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
   );
 }
-
 export default App;
