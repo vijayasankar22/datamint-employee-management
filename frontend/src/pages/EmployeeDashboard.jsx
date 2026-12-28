@@ -10,7 +10,8 @@ import {
   CheckCircle,
   LogOut,
   PlayCircle,
-  UserRound
+  UserRound,
+  History
 } from "lucide-react";
 
 export default function EmployeeDashboard() {
@@ -220,7 +221,11 @@ export default function EmployeeDashboard() {
                   {tasks.map((task) => (
                     <div
                       key={task.id}
-                      className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                      onClick={() => navigate(`/task-history?taskId=${task.id}&taskTitle=${encodeURIComponent(task.title)}`)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") navigate(`/task-history?taskId=${task.id}&taskTitle=${encodeURIComponent(task.title)}`); }}
+                      className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-blue-50 transition-colors"
                     >
                       <div className="flex-1">
                         <h4 className="font-semibold text-slate-800">
@@ -236,7 +241,8 @@ export default function EmployeeDashboard() {
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-3 flex-wrap">\n                        <span className="text-xs text-blue-600 flex items-center gap-1"><History size={14} /> History</span>
+                      <div className="flex items-center gap-3 flex-wrap">
+                        <span className="text-xs text-blue-600 flex items-center gap-1"><History size={14} /> View history</span>\n                        <span className="text-xs text-blue-600 flex items-center gap-1"><History size={14} /> History</span>
                         <span className={`px-3 py-1 rounded-full text-xs font-semibold ${statusStyle[task.status] || ""}`}>
                           {task.status.replace("_", " ")}
                         </span>
@@ -244,6 +250,7 @@ export default function EmployeeDashboard() {
                         {task.status !== "COMPLETED" && (
                           <select
                             value={task.status}
+                            onClick={(event) => event.stopPropagation()}
                             onChange={(e) =>
                               updateStatus(task.id, e.target.value)
                             }
