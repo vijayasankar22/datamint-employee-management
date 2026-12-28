@@ -209,9 +209,12 @@ export default function Tasks() {
                     </td>
 
                     <td className="p-4">
-                      <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusStyle(task.status)}`}>
-                        {task.status.replace("_", " ")}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusStyle(task.status)}`}>
+                          {task.status.replace("_", " ")}
+                        </span>
+                        <History size={16} className="text-blue-500" />
+                      </div>
                     </td>
                   </tr>
                 ))}
