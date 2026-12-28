@@ -5,6 +5,7 @@ import EmployeeDashboard from "./pages/EmployeeDashboard";
 import Employees from "./pages/Employees";
 import Tasks from "./pages/Tasks";
 import TaskHistory from "./pages/TaskHistory";
+import Profile from "./pages/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
         </Route>
         <Route element={<ProtectedRoute allowedRoles={["EMPLOYEE"]} />}>
           <Route path="/employee/dashboard" element={<EmployeeDashboard />} />
+          <Route path="/employee/profile" element={<Profile />} />
         </Route>
         <Route element={<ProtectedRoute allowedRoles={["ADMIN", "EMPLOYEE"]} />}>
           <Route path="/task-history" element={<TaskHistory />} />
