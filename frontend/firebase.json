@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "datamint-employee-manage-376d5",
+    "site": "datamint-employee-management",
     "public": "dist",
     "ignore": [
       "firebase.json",
@@ -15,5 +15,4 @@
     ]
   }
 }
-
 
