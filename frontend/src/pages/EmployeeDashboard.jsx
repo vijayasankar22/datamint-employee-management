@@ -116,6 +116,13 @@ export default function EmployeeDashboard() {
             <LayoutDashboard size={20} />
             My Dashboard
           </div>
+          <button
+            onClick={() => navigate("/task-history")}
+            className="mt-2 flex items-center gap-3 p-3 w-full rounded-lg hover:bg-slate-800"
+          >
+            <Clock size={20} />
+            Task History
+          </button>
         </nav>
 
         <button
