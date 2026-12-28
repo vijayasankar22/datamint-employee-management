@@ -1,6 +1,6 @@
-
 package com.vijay.employee_management.service;
 
+import com.vijay.employee_management.dto.TaskHistoryResponse;
 import com.vijay.employee_management.dto.TaskRequest;
 import com.vijay.employee_management.dto.TaskResponse;
 import com.vijay.employee_management.dto.TaskStatusUpdateRequest;
@@ -20,33 +20,24 @@ public class TaskService {
     private final UserRepository userRepository;
     private final TaskHistoryRepository taskHistoryRepository;
 
-    public TaskService(
-            TaskRepository taskRepository,
-            EmployeeRepository employeeRepository,
-            UserRepository userRepository,
-            TaskHistoryRepository taskHistoryRepository) {
-
+    public TaskService(TaskRepository taskRepository,
+                       EmployeeRepository employeeRepository,
+                       UserRepository userRepository,
+                       TaskHistoryRepository taskHistoryRepository) {
         this.taskRepository = taskRepository;
         this.employeeRepository = employeeRepository;
         this.userRepository = userRepository;
         this.taskHistoryRepository = taskHistoryRepository;
     }
 
-    // Admin creates and assigns a task
     @Transactional
     public TaskResponse createTask(TaskRequest request, String adminEmail) {
-
-        Employee employee = employeeRepository
-                .findById(request.assignedToId())
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Employee not found"));
-
+        Employee employee = employeeRepository.findById(request.assignedToId())
+                .orElseThrow(() -> new IllegalArgumentException("Employee not found"));
         User admin = userRepository.findByEmail(adminEmail)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Admin not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Admin not found"));
 
         Task task = new Task();
-
         task.setTitle(request.title());
         task.setDescription(request.description());
         task.setAssignedTo(employee);
@@ -54,91 +45,81 @@ public class TaskService {
         task.setPriority(request.priority());
         task.setStatus(TaskStatus.PENDING);
         task.setDeadline(request.deadline());
-
-        Task savedTask = taskRepository.save(task);
-
-        return mapToResponse(savedTask);
+        return mapToResponse(taskRepository.save(task));
     }
 
-    // Admin views all tasks
     public List<TaskResponse> getAllTasks() {
-
-        return taskRepository.findAll()
-                .stream()
-                .map(this::mapToResponse)
-                .toList();
+        return taskRepository.findAll().stream().map(this::mapToResponse).toList();
     }
 
-    // Admin views a particular task
     public TaskResponse getTaskById(Long id) {
-
         Task task = taskRepository.findById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Task not found"));
-
+                .orElseThrow(() -> new IllegalArgumentException("Task not found"));
         return mapToResponse(task);
     }
 
-    // Employee views only their own tasks
     public List<TaskResponse> getMyTasks(String email) {
-
         Employee employee = employeeRepository.findByEmail(email)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Employee profile not found"));
-
+                .orElseThrow(() -> new IllegalArgumentException("Employee profile not found"));
         return taskRepository.findByAssignedToId(employee.getId())
-                .stream()
-                .map(this::mapToResponse)
-                .toList();
+                .stream().map(this::mapToResponse).toList();
     }
 
-    // Employee updates their task status
     @Transactional
-    public TaskResponse updateTaskStatus(
-            Long taskId,
-            TaskStatusUpdateRequest request,
-            String email) {
-
+    public TaskResponse updateTaskStatus(Long taskId,
+                                         TaskStatusUpdateRequest request,
+                                         String email) {
         Employee employee = employeeRepository.findByEmail(email)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Employee not found"));
-
+                .orElseThrow(() -> new IllegalArgumentException("Employee not found"));
         Task task = taskRepository.findById(taskId)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Task not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Task not found"));
 
-        // Ensure employees can update only their own tasks
         if (!task.getAssignedTo().getId().equals(employee.getId())) {
-            throw new IllegalArgumentException(
-                    "You are not authorized to update this task");
+            throw new IllegalArgumentException("You are not authorized to update this task");
         }
 
         TaskStatus oldStatus = task.getStatus();
         TaskStatus newStatus = request.status();
-
         if (oldStatus != newStatus) {
-
             User user = userRepository.findByEmail(email)
-                    .orElseThrow(() ->
-                            new IllegalArgumentException("User not found"));
-
+                    .orElseThrow(() -> new IllegalArgumentException("User not found"));
             TaskHistory history = new TaskHistory();
             history.setTask(task);
             history.setChangedBy(user);
             history.setOldStatus(oldStatus);
             history.setNewStatus(newStatus);
-
             taskHistoryRepository.save(history);
-
             task.setStatus(newStatus);
         }
-
         return mapToResponse(taskRepository.save(task));
     }
 
-    // Convert entity to response DTO
-    private TaskResponse mapToResponse(Task task) {
+    @Transactional(readOnly = true)
+    public List<TaskHistoryResponse> getAllTaskHistory() {
+        return taskHistoryRepository.findAllByOrderByChangedAtDesc()
+                .stream().map(this::mapHistory).toList();
+    }
 
+    @Transactional(readOnly = true)
+    public List<TaskHistoryResponse> getMyTaskHistory(String email) {
+        return taskHistoryRepository.findByChangedByEmailOrderByChangedAtDesc(email)
+                .stream().map(this::mapHistory).toList();
+    }
+
+    private TaskHistoryResponse mapHistory(TaskHistory history) {
+        return new TaskHistoryResponse(
+                history.getId(),
+                history.getTask().getId(),
+                history.getTask().getTitle(),
+                history.getChangedBy().getName(),
+                history.getChangedBy().getEmail(),
+                history.getOldStatus(),
+                history.getNewStatus(),
+                history.getChangedAt()
+        );
+    }
+
+    private TaskResponse mapToResponse(Task task) {
         return new TaskResponse(
                 task.getId(),
                 task.getTitle(),
