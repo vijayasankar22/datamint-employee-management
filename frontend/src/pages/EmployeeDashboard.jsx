@@ -9,7 +9,8 @@ import {
   Clock,
   CheckCircle,
   LogOut,
-  PlayCircle
+  PlayCircle,
+  UserRound
 } from "lucide-react";
 
 export default function EmployeeDashboard() {
@@ -147,11 +148,19 @@ export default function EmployeeDashboard() {
             </h2>
           </div>
 
-          <div className="text-right">
+          <div className="flex items-center gap-3">
+            <div className="text-right">
             <p className="font-semibold text-slate-800">
               {user.name || "Employee"}
             </p>
             <p className="text-xs text-slate-500">Employee</p>
+            </div>
+            <button
+              onClick={() => navigate("/employee/profile")}
+              className="flex items-center gap-2 rounded-lg bg-white border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 hover:border-blue-400 hover:text-blue-600 shadow-sm"
+            >
+              <UserRound size={17} /> My Profile
+            </button>
           </div>
         </header>
 
