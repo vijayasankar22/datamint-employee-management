@@ -25,6 +25,12 @@ public class EmployeeTaskController {
         return ResponseEntity.ok(taskService.getMyTasks(principal.getName()));
     }
 
+    @GetMapping("/{taskId}/history")
+    public ResponseEntity<List<TaskHistoryResponse>> getTaskHistory(@PathVariable Long taskId,
+                                                                     Principal principal) {
+        return ResponseEntity.ok(taskService.getTaskHistory(taskId, principal.getName(), false));
+    }
+
     @GetMapping("/history")
     public ResponseEntity<List<TaskHistoryResponse>> getMyTaskHistory(Principal principal) {
         return ResponseEntity.ok(taskService.getMyTaskHistory(principal.getName()));
