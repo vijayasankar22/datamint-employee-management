@@ -109,6 +109,13 @@ export default function AdminDashboard() {
             <ClipboardList size={20} />
             Tasks
           </button>
+          <button
+            onClick={() => navigate("/task-history")}
+            className="flex items-center gap-3 p-3 w-full rounded-lg hover:bg-slate-800"
+          >
+            <Clock size={20} />
+            Task History
+          </button>
         </nav>
 
         <button
