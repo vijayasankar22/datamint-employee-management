@@ -4,7 +4,7 @@ import api from "../services/api";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft, Plus, ClipboardList, CalendarDays,
-  User, X
+  User, X, History
 } from "lucide-react";
 
 const emptyForm = {
@@ -175,7 +175,9 @@ export default function Tasks() {
                 {tasks.map((task) => (
                   <tr
                     key={task.id}
-                    className="border-t border-slate-100 hover:bg-slate-50"
+                    onClick={() => navigate(`/task-history?taskId=${task.id}&taskTitle=${encodeURIComponent(task.title)}`)}
+                    title="Click to view task history"
+                    className="border-t border-slate-100 hover:bg-blue-50 cursor-pointer transition-colors"
                   >
                     <td className="p-4">
                       <p className="font-semibold text-slate-800">
